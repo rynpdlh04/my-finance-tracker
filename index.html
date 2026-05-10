@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Document</title>
+</head>
+<body class="bg-gray-200 p-6">
+    <div class="max-w-md bg-white rounded-2xl mx-auto p-8 shadow-lg">
+        <h2 class="text-2xl text-center font-bold mb-6">My Finance Tracker</h2>
+        <div class="grid grid-cols-2 gap-4 mb-6">
+            <div class="bg-green-100 rounded-xl p-4 text-center">
+                <p class="text-sm text-green-600">Pemasukan</p>
+                <h3 class="font-bold text-lg" id="totalIncome">Rp 0</h3>
+            </div>
+            <div class="bg-red-100 rounded-xl p-4 text-center">
+                <p class="text-sm text-red-600">Pengeluaran</p>
+                <h3 class="font-bold text-lg" id="totalExpense">Rp 0</h3>
+            </div>
+        </div>
+        <div class="mb-8 pt-4 border-t text-center">
+            <p class="text-gray-500">Total saldo</p>
+            <h3 class="text-3xl font-black" id="totalBalance">Rp 0</h3>
+        </div>
+
+        <!-- form input -->
+         <div class="space-y-4 mb-8">
+            <input type="text" id="itemName" placeholder="Nama Transaksi" class="w-full p-2 rounded-lg">
+            <input type="number" id="itemAmount" placeholder="Nominal" class="w-full p-2 rounded-lg">
+            <select name="" id="itemType" class="w-full border rounded-lg p-2">
+                <option value="income">Pemasukan</option>
+                <option value="expense">Pengeluaran</option>
+            </select>
+            <button class="block mx-auto mt-4 bg-indigo-500 py-2 px-4 text-white rounded-xl hover:bg-indigo-700 duration-300 ease-in-out font-bold" id="addTransaction" onclick="renderTransaksi()">Tambah transaksi</button>
+         </div>
+
+         <ul id="transactionList" class="space-y-3">
+
+         </ul>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
