@@ -13,11 +13,11 @@ function tambahTransaksi() {
     const itemType = document.getElementById('itemType');
     let tanggal = new Date();
     const formatIndonesia = tanggal.toLocaleDateString('id-ID', {
-  weekday: 'long',
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric'
-});
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+        });
     let transaction = {
         id : formatIndonesia,
         name: itemName.value,
@@ -42,7 +42,7 @@ function renderTransaksi() {
     transactions.forEach(t => {
         const li = document.createElement('li');
         li.classList.add('grid', 'grid-cols-4', 'items-center', 'border-b', 'p-3', 'rounded-xl', 'gap-5', 'text-sm');
-        li.innerHTML = `<span>${t.id}</span> <span>${t.type}</span> ${t.name} <span>Rp ${t.amount}</span>`;
+        li.innerHTML = `<span>${t.id}</span> <span>${t.type}</span> ${t.name} <span>Rp ${t.amount.toLocaleString('id-ID')}</span>`;
 
         if (t.type == "expense") {
             li.classList.add('bg-red-100' , 'text-red-900');
@@ -66,15 +66,9 @@ function resetTransaksi() {
 
 
 function hitungTotal() {
-    let pemasukan = 0;
-    let pengeluaran = 0;
-    transactions.forEach(t => {
-        if (t.type == "income") {
-            pemasukan += t.amount
-        } else if (t.type == "expense") {
-            pengeluaran += t.amount
-        }
-    })
+    let pemasukan = transactions.filter(t => t.type == "income").reduce((a, b) => a + b.amount, 0);
+    let pengeluaran = transactions.filter(t => t.type == "expense").reduce((a, b) => a + b.amount, 0);
+    
 
     let saldo = pemasukan - pengeluaran;
     income.innerText = `Rp ${pemasukan.toLocaleString('id-ID')}`;
